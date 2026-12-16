@@ -1,0 +1,308 @@
+/* ==========================================================================
+   INDICE
+   1. Base
+   2. Intestazione (info)
+   3. Layout: stage, foglio, segni di taglio
+   4. Esperimento: linee assolute  (non usato in questa pagina)
+   5. Esperimento: linee flex      (non usato in questa pagina)
+   6. Griglia a scacchiera         (usata in questa pagina)
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. BASE
+   ========================================================================== */
+
+* {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 11px;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #dddddd;
+  color: #6d6d6d;
+  touch-action: none;
+}
+
+.title {
+  font-weight: bold;
+}
+
+
+/* ==========================================================================
+   2. INTESTAZIONE
+   ========================================================================== */
+
+#info {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  margin: 0;
+  line-height: 14px;
+}
+
+#info p {
+  margin: 0;
+}
+
+
+/* ==========================================================================
+   3. LAYOUT
+   ========================================================================== */
+
+.stage {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Contenitore del foglio: proporzioni 7:10 */
+.frame {
+  position: relative;
+  height: min(60vh, calc((100vw - 80px) * 10 / 7));
+  max-height: 60vh;
+  aspect-ratio: 7 / 10;
+}
+
+@media (max-width: 768px) {
+  .frame {
+    width: min(70vw, calc(60vh * 7 / 10));
+    max-width: 70vw;
+    height: auto;
+  }
+}
+
+/* Il foglio bianco */
+#sheet {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  /* overflow: hidden; */
+}
+
+/* Segni di taglio agli angoli */
+.crop {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+
+.tl {
+  left: 0;
+  top: -18px;
+  border-right: 1px solid #8a8a8a;
+  border-bottom: 1px solid #8a8a8a;
+  transform: translateX(-100%);
+}
+
+.tr {
+  right: 0;
+  top: -18px;
+  border-left: 1px solid #8a8a8a;
+  border-bottom: 1px solid #8a8a8a;
+  transform: translateX(100%);
+}
+
+.bl {
+  left: 0;
+  bottom: -18px;
+  border-right: 1px solid #8a8a8a;
+  border-top: 1px solid #8a8a8a;
+  transform: translateX(-100%);
+}
+
+.br {
+  right: 0;
+  bottom: -18px;
+  border-left: 1px solid #8a8a8a;
+  border-top: 1px solid #8a8a8a;
+  transform: translateX(100%);
+}
+
+
+/* ==========================================================================
+   4. ESPERIMENTO: LINEE ASSOLUTE
+   (servono solo se nell'HTML usi .line, .line-vertical, .top, ecc.)
+   ========================================================================== */
+
+/*
+.line {
+  position: absolute;
+  width: 100%;
+  height: 1px;
+  background-color: #000000;
+  left: 0;
+  transition: top 1s cubic-bezier(0.8, 0, 0.2, 1), background-color 2s ease-out;
+}
+
+.line-vertical {
+  position: absolute;
+  height: 100%;
+  width: 1px;
+  background-color: #000000;
+  top: 0;
+}
+
+#sheet:hover .line,
+#sheet:hover .line-vertical {
+  background-color: #ff0000;
+}
+*/
+
+/* Posizioni delle linee orizzontali */
+.top {
+  top: 20px;
+  height: 20px;
+  /* animation: changeTop 2s ease-in-out infinite; */
+}
+
+.center {
+  top: 50%;
+}
+
+.bottom {
+  top: calc(100% - 20px);
+}
+
+/* Posizioni delle linee verticali */
+.left {
+  left: 20px;
+}
+
+.middle {
+  left: 50%;
+}
+
+.right {
+  right: 20px;
+  /* left: calc(100% - 20px); */
+}
+
+@keyframes changeTop {
+  0%   { top: 20px; }
+  50%  { top: 50%; }
+  100% { top: 20px; }
+}
+
+
+/* ==========================================================================
+   5. ESPERIMENTO: LINEE FLEX
+   (servono solo se nell'HTML usi .flex, .flex-vertical, .line, .line-horiz)
+   ========================================================================== */
+
+.flex,
+.flex-vertical {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: space-between;
+}
+
+.flex {
+  flex-direction: row;
+  animation: myTransform 2s cubic-bezier(0.175, 0.885, 0.32, 1.275) infinite;
+  /* transform-origin: top left; */
+}
+
+.flex-vertical {
+  flex-direction: column;
+}
+
+.line {
+  width: 1px;
+  height: 100%;
+  background-color: #000000;
+}
+
+.line-horiz {
+  width: 100%;
+  height: 1px;
+  background-color: #000000;
+}
+
+@keyframes myTransform {
+  0%, 100% {
+    transform: scale(100%) rotate(0deg);
+  }
+  50% {
+    transform: scale(120%) rotate(25deg);
+  }
+}
+
+/* Altre trasformazioni provate:
+   transform: scale(150%);
+   transform: rotate(45deg);
+   transform: skewX(25deg);
+   transform: scaleX(150%);
+*/
+
+@keyframes move {
+  0%, 100% { transform: translateX(0); }
+  25%      { transform: translateX(20px); }
+  75%      { transform: translateX(-20px); }
+}
+
+/* .moving {
+  animation: move 2s ease-in-out infinite;
+} */
+
+
+/* ==========================================================================
+   6. GRIGLIA A SCACCHIERA  (7 colonne x 10 righe = 70 caselle)
+
+   Per cambiare dimensione:
+   - modifica i numeri in repeat() qui sotto
+   - nell'HTML metti tante <div></div> quante sono le caselle
+   - aggiorna gli intervalli dei ritardi in fondo alla sezione
+   Tieni le colonne DISPARI, altrimenti la scacchiera diventa a strisce.
+   ========================================================================== */
+
+.grid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  grid-template-rows: repeat(10, 1fr);
+}
+
+/* Ogni casella è un quadrato nero che si rimpicciolisce e torna normale */
+.grid > div {
+  background-color: #000000;
+  animation: pulse 3s ease-in-out infinite;
+}
+
+/* Le caselle dispari restano vuote: così nasce la scacchiera */
+.grid > div:nth-child(odd) {
+  background-color: transparent;
+  animation: none;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  90%      { transform: scale(0.1); }
+}
+
+/* Ritardo diverso per ogni riga: effetto onda dall'alto verso il basso.
+   (la prima riga parte subito, quindi non ha una regola) */
+.grid > :nth-child(n+8):nth-child(-n+14)  { animation-delay: 0.15s; }  /* riga 2  */
+.grid > :nth-child(n+15):nth-child(-n+21) { animation-delay: 0.30s; }  /* riga 3  */
+.grid > :nth-child(n+22):nth-child(-n+28) { animation-delay: 0.45s; }  /* riga 4  */
+.grid > :nth-child(n+29):nth-child(-n+35) { animation-delay: 0.60s; }  /* riga 5  */
+.grid > :nth-child(n+36):nth-child(-n+42) { animation-delay: 0.75s; }  /* riga 6  */
+.grid > :nth-child(n+43):nth-child(-n+49) { animation-delay: 0.90s; }  /* riga 7  */
+.grid > :nth-child(n+50):nth-child(-n+56) { animation-delay: 1.05s; }  /* riga 8  */
+.grid > :nth-child(n+57):nth-child(-n+63) { animation-delay: 1.20s; }  /* riga 9  */
+.grid > :nth-child(n+64):nth-child(-n+70) { animation-delay: 1.35s; }  /* riga 10 */

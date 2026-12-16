@@ -1,0 +1,203 @@
+/* il font variabile Unica: l'asse wght è lo spessore, da 100 a 900 */
+@font-face {
+  font-family: "Unica Var";
+  src: url("unica.woff2") format("woff2");
+  font-weight: 1 1000;
+  font-style: normal;
+}
+
+* {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 11px;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #dddddd;
+  color: #6d6d6d;
+  touch-action: none;
+}
+
+.title {
+  font-weight: bold;
+}
+
+#info {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  margin: 0;
+  line-height: 14px;
+}
+
+#info p {
+  margin: 0;
+}
+
+.stage {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.frame {
+  position: relative;
+  height: min(60vh, calc((100vw - 80px) * 10 / 7));
+  max-height: 60vh;
+  aspect-ratio: 7 / 10;
+}
+
+@media (max-width: 768px) {
+  .frame {
+    width: min(70vw, calc(60vh * 7 / 10));
+    max-width: 70vw;
+    height: auto;
+  }
+}
+
+#sheet {
+  width: 100%;
+  height: 100%;
+  background: #000;
+  position: relative;
+  overflow: hidden;
+}
+
+/* il foglio diventa un "contenitore": così cqw e cqh si misurano sul foglio */
+#sheet {
+  container-type: size;
+}
+
+/* la griglia: 10 colonne, 10 righe (100 celle: H e A alternate) */
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  height: 100%;
+}
+
+.cell {
+  width: 10%;   /* 100% / 10 colonne */
+  height: 10%;  /* 100% / 10 righe */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* la lettera dentro la cella */
+.glyph {
+  /* --d e --t sono scritti in index.html, uguali per le due lettere di una coppia:
+     --d = sfasamento in secondi, --t = durata (più è piccola, più è veloce) */
+  color: #fff;
+  font-size: 9cqw; /* relativa alla larghezza del foglio; la cella è larga 10cqw */
+  line-height: 1;
+  font-family: "Unica Var", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-variation-settings: "wght" 100;
+  -webkit-text-stroke: 0 #fff;
+  transform: scale(0.8);
+  /* con una sola lettera per elemento kerning e legature non servono: spegnerli rende il ricalcolo molto più leggero */
+  text-rendering: optimizeSpeed;
+  font-kerning: none;
+  font-feature-settings: "liga" 0, "kern" 0;
+  will-change: transform;
+
+  /* DUE animazioni con stessa durata, stesso ritardo e stessa direzione, quindi sempre in sincrono:
+     1. weight-steps: il peso, a 33 livelli (da 100 a 900 di 25 in 25) invece che continuo.
+        Il browser deve ricalcolare la forma della lettera solo quando il livello cambia, non a ogni fotogramma:
+        è la cosa che rende l'animazione fluida. A questa velocità i 33 livelli non si distinguono dal continuo.
+     2. grow: contorno e ingrandimento, continui (costano poco) */
+  animation-name: weight-steps, grow;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+  animation-duration: var(--t);
+  animation-delay: calc(var(--d) * -1s);
+}
+
+/* il peso segue la stessa curva ease-in-out delle altre proprietà, ma a gradini */
+@keyframes weight-steps {
+  0.00% { font-variation-settings: "wght" 100; animation-timing-function: step-end; }
+  8.92% { font-variation-settings: "wght" 125; animation-timing-function: step-end; }
+  15.27% { font-variation-settings: "wght" 150; animation-timing-function: step-end; }
+  19.57% { font-variation-settings: "wght" 175; animation-timing-function: step-end; }
+  23.05% { font-variation-settings: "wght" 200; animation-timing-function: step-end; }
+  26.06% { font-variation-settings: "wght" 225; animation-timing-function: step-end; }
+  28.75% { font-variation-settings: "wght" 250; animation-timing-function: step-end; }
+  31.22% { font-variation-settings: "wght" 275; animation-timing-function: step-end; }
+  33.52% { font-variation-settings: "wght" 300; animation-timing-function: step-end; }
+  35.69% { font-variation-settings: "wght" 325; animation-timing-function: step-end; }
+  37.77% { font-variation-settings: "wght" 350; animation-timing-function: step-end; }
+  39.76% { font-variation-settings: "wght" 375; animation-timing-function: step-end; }
+  41.70% { font-variation-settings: "wght" 400; animation-timing-function: step-end; }
+  43.59% { font-variation-settings: "wght" 425; animation-timing-function: step-end; }
+  45.44% { font-variation-settings: "wght" 450; animation-timing-function: step-end; }
+  47.28% { font-variation-settings: "wght" 475; animation-timing-function: step-end; }
+  49.09% { font-variation-settings: "wght" 500; animation-timing-function: step-end; }
+  50.91% { font-variation-settings: "wght" 525; animation-timing-function: step-end; }
+  52.72% { font-variation-settings: "wght" 550; animation-timing-function: step-end; }
+  54.56% { font-variation-settings: "wght" 575; animation-timing-function: step-end; }
+  56.41% { font-variation-settings: "wght" 600; animation-timing-function: step-end; }
+  58.30% { font-variation-settings: "wght" 625; animation-timing-function: step-end; }
+  60.24% { font-variation-settings: "wght" 650; animation-timing-function: step-end; }
+  62.23% { font-variation-settings: "wght" 675; animation-timing-function: step-end; }
+  64.31% { font-variation-settings: "wght" 700; animation-timing-function: step-end; }
+  66.48% { font-variation-settings: "wght" 725; animation-timing-function: step-end; }
+  68.78% { font-variation-settings: "wght" 750; animation-timing-function: step-end; }
+  71.25% { font-variation-settings: "wght" 775; animation-timing-function: step-end; }
+  73.94% { font-variation-settings: "wght" 800; animation-timing-function: step-end; }
+  76.95% { font-variation-settings: "wght" 825; animation-timing-function: step-end; }
+  80.43% { font-variation-settings: "wght" 850; animation-timing-function: step-end; }
+  84.73% { font-variation-settings: "wght" 875; animation-timing-function: step-end; }
+  91.08% { font-variation-settings: "wght" 900; animation-timing-function: step-end; }
+  100% { font-variation-settings: "wght" 900; }
+}
+
+/* sottile e piccola -> bold con contorno e ingrandita; poi torna indietro da sola */
+@keyframes grow {
+  from { -webkit-text-stroke-width: 0;      transform: scale(0.8); }
+  to   { -webkit-text-stroke-width: 0.03em; transform: scale(1.7); }
+}
+
+/* gli angoli del foglio */
+
+.crop {
+	position: absolute;
+	width: 14px;
+	height: 14px;
+	pointer-events: none;
+}
+
+.tl {
+	left: 0;
+	top: -18px;
+	border-right: 1px solid #8a8a8a;
+	border-bottom: 1px solid #8a8a8a;
+	transform: translateX(-100%);
+}
+
+.tr {
+	right: 0;
+	top: -18px;
+	border-left: 1px solid #8a8a8a;
+	border-bottom: 1px solid #8a8a8a;
+	transform: translateX(100%);
+}
+
+.bl {
+	left: 0;
+	bottom: -18px;
+	border-right: 1px solid #8a8a8a;
+	border-top: 1px solid #8a8a8a;
+	transform: translateX(-100%);
+}
+
+.br {
+	right: 0;
+	bottom: -18px;
+	border-left: 1px solid #8a8a8a;
+	border-top: 1px solid #8a8a8a;
+	transform: translateX(100%);
+}

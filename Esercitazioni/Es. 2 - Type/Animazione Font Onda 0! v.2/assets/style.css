@@ -1,0 +1,267 @@
+/* ==========================================================================
+   ONDA DI SPESSORE E ROTAZIONE
+   12 righe x 12 colonne di colonne alternate di "0" e "!", con due onde che si incrociano:
+   - SPESSORE: dall'alto a destra verso il basso a sinistra; quando i "!"
+     sono bold gli "0" sono thin, e viceversa
+   - ROTAZIONE: segue l'onda dello spessore; "!" e "0" oscillano insieme
+     come un pendolo (destra, sinistra, dritti)
+   ========================================================================== */
+
+
+/* --- Font variabile Unica: l'asse wght è lo spessore, da 100 a 900 --- */
+@font-face {
+  font-family: "Unica Var";
+  src: url("unica.woff2") format("woff2");
+  font-weight: 1 1000;
+  font-style: normal;
+}
+
+
+/* --- Base --- */
+* {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 11px;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #dddddd;
+  color: #6d6d6d;
+  touch-action: none;
+}
+
+.title {
+  font-weight: bold;
+}
+
+#info {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  margin: 0;
+  line-height: 14px;
+}
+
+#info p {
+  margin: 0;
+}
+
+
+/* --- Layout: foglio 7:10 al centro --- */
+.stage {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.frame {
+  position: relative;
+  height: min(60vh, calc((100vw - 80px) * 10 / 7));
+  max-height: 60vh;
+  aspect-ratio: 7 / 10;
+}
+
+@media (max-width: 768px) {
+  .frame {
+    width: min(70vw, calc(60vh * 7 / 10));
+    max-width: 70vw;
+    height: auto;
+  }
+}
+
+#sheet {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #000000;    /* foglio nero come nel riferimento */
+  overflow: hidden;
+  container-type: size;   /* così cqw e cqh si misurano sul foglio */
+}
+
+
+/* ==========================================================================
+   L'ANIMAZIONE (dentro il foglio)
+   ========================================================================== */
+
+/* Numero animabile: --w è lo spessore.
+   (@property serve per poterli animare in modo fluido) */
+@property --w  { syntax: "<number>"; inherits: false; initial-value: 100; }
+
+/* TEMPI: l'unico posto da toccare */
+:root {
+  --durata: 2s;        /* durata di un'onda completa */
+  --passo: 0.06s;      /* ritardo tra una lettera e la successiva lungo la diagonale */
+}
+
+/* Le righe occupano tutto il foglio, una sotto l'altra */
+.words {
+  position: absolute;
+  inset: 0;
+  padding: 4cqw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Ogni riga è una griglia di 12 caselle uguali: le lettere non spingono
+   le vicine quando ingrassano, quindi la riga non "balla" */
+.word {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+}
+
+.word span {
+  font-family: "Unica Var", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 11cqw;
+  line-height: 0.9;
+  text-align: center;
+  color: #ffffff;
+
+  font-variation-settings: "wght" var(--w);
+
+  /* La rotazione è animata direttamente su transform: così il browser la
+     calcola a parte, senza rallentarla con il cambio di spessore */
+  will-change: transform;
+
+  /* Distanza del carattere dall'angolo in alto a DESTRA, contata in passi
+     lungo la diagonale (colonne da destra + righe). Più è lontano, più tardi
+     arriva l'onda. */
+  --kw: calc((11 - var(--c)) + var(--r));
+
+  animation:
+    weight var(--durata) infinite,
+    turn   var(--durata) infinite;
+  animation-delay:
+    calc(var(--kw) * var(--passo)),
+    calc(var(--kw) * var(--passo));   /* la rotazione segue l'onda dello spessore */
+  /* il ritardo è positivo: ogni onda parte davvero dal suo angolo.
+     "backwards" fa sì che, prima che l'onda arrivi, ogni carattere sia già
+     nel suo stato di partenza ("!" thin, "0" bold) e non scatti */
+  animation-fill-mode: backwards;
+}
+
+/* Colonna di ogni lettera (0 = prima a sinistra, 11 = ultima a destra) */
+.word span:nth-child(1) { --c: 0; }
+.word span:nth-child(2) { --c: 1; }
+.word span:nth-child(3) { --c: 2; }
+.word span:nth-child(4) { --c: 3; }
+.word span:nth-child(5) { --c: 4; }
+.word span:nth-child(6) { --c: 5; }
+.word span:nth-child(7) { --c: 6; }
+.word span:nth-child(8) { --c: 7; }
+.word span:nth-child(9) { --c: 8; }
+.word span:nth-child(10) { --c: 9; }
+.word span:nth-child(11) { --c: 10; }
+.word span:nth-child(12) { --c: 11; }
+
+/* Riga di ogni parola (0 = in alto) */
+.word:nth-child(1) { --r: 0; }
+.word:nth-child(2) { --r: 1; }
+.word:nth-child(3) { --r: 2; }
+.word:nth-child(4) { --r: 3; }
+.word:nth-child(5) { --r: 4; }
+.word:nth-child(6) { --r: 5; }
+.word:nth-child(7) { --r: 6; }
+.word:nth-child(8) { --r: 7; }
+.word:nth-child(9) { --r: 8; }
+.word:nth-child(10) { --r: 9; }
+.word:nth-child(11) { --r: 10; }
+.word:nth-child(12) { --r: 11; }
+
+/* Colonne dispari = "0": spessore al contrario (weight-inverse); la
+   rotazione è la stessa dei "!". I tempi restano uguali. */
+.word span:nth-child(odd) {
+  animation-name: weight-inverse, turn;
+}
+
+/* MOVIMENTO
+   Niente pause piatte: ogni carattere si muove come un pendolo, rallenta
+   da solo alle estremità e non si ferma mai di colpo.
+   Ciclo dei "!":  0%  dritto e thin
+                  30%  tutto a destra (+45°) e bold
+                  70%  tutto a sinistra (-45°), torna thin
+                 100%  dritto
+   Gli "0" ruotano allo stesso modo, ma con lo spessore al contrario. */
+
+/* Spessore dei "!": il cambio è rapido e deciso, poi lo spessore resta
+   pieno per un po'. Thin e bold durano lo stesso tempo (30% del ciclo
+   ciascuno) e i due passaggi il resto (20% ciascuno).
+     10% → 30%  diventa bold (al 30% è tutto a destra)
+     30% → 60%  bold
+     60% → 80%  torna thin
+     80% → 110% thin (fino al 10% del ciclo dopo) */
+@keyframes weight {
+  0%, 10%   { --w: 100;  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  30%, 60%  { --w: 1000; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  80%, 100% { --w: 100; }
+}
+
+/* Spessore degli "0": esattamente l'opposto, con gli stessi tempi */
+@keyframes weight-inverse {
+  0%, 10%   { --w: 1000; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  30%, 60%  { --w: 100;  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  80%, 100% { --w: 1000; }
+}
+
+/* Rotazione di "!" e "0": destra → sinistra → dritto, come un pendolo */
+@keyframes turn {
+  0%   { transform: rotate(0deg);   animation-timing-function: cubic-bezier(0.3, 0, 0.5, 1); }
+  30%  { transform: rotate(45deg);  animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  70%  { transform: rotate(-45deg); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: rotate(0deg); }
+}
+
+
+
+/* --- Segni di taglio agli angoli --- */
+.crop {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+
+.tl {
+  left: 0;
+  top: -18px;
+  border-right: 1px solid #8a8a8a;
+  border-bottom: 1px solid #8a8a8a;
+  transform: translateX(-100%);
+}
+
+.tr {
+  right: 0;
+  top: -18px;
+  border-left: 1px solid #8a8a8a;
+  border-bottom: 1px solid #8a8a8a;
+  transform: translateX(100%);
+}
+
+.bl {
+  left: 0;
+  bottom: -18px;
+  border-right: 1px solid #8a8a8a;
+  border-top: 1px solid #8a8a8a;
+  transform: translateX(-100%);
+}
+
+.br {
+  right: 0;
+  bottom: -18px;
+  border-left: 1px solid #8a8a8a;
+  border-top: 1px solid #8a8a8a;
+  transform: translateX(100%);
+}
+
+
+
+/* Chi ha attivato "riduci animazioni" vede la composizione ferma */
+@media (prefers-reduced-motion: reduce) {
+  .word span {
+    animation: none;
+  }
+}
