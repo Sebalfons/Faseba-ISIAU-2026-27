@@ -1,0 +1,321 @@
+/* il font variabile Unica: l'asse wght è lo spessore, da 100 a 900 */
+@font-face {
+  font-family: "Unica Var";
+  src: url("unica.woff2") format("woff2");
+  font-weight: 1 1000;
+  font-style: normal;
+}
+
+* {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 11px;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #dddddd;
+  color: #6d6d6d;
+  touch-action: none;
+}
+
+.title {
+  font-weight: bold;
+}
+
+#info {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  margin: 0;
+  line-height: 14px;
+}
+
+#info p {
+  margin: 0;
+}
+
+.stage {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.frame {
+  position: relative;
+  height: min(60vh, calc((100vw - 80px) * 10 / 7));
+  max-height: 60vh;
+  aspect-ratio: 7 / 10;
+}
+
+@media (max-width: 768px) {
+  .frame {
+    width: min(70vw, calc(60vh * 7 / 10));
+    max-width: 70vw;
+    height: auto;
+  }
+}
+
+#sheet {
+  width: 100%;
+  height: 100%;
+  background: #000;
+  position: relative;
+  overflow: hidden;
+  /* permette di usare l'unità cqw (percentuale della larghezza del foglio) */
+  container-type: size;
+}
+
+/* contenitore delle lettere: occupa tutto il foglio */
+#letters {
+  position: absolute;
+  inset: 0;
+}
+
+/* una lettera: centrata sul punto dove l'hai messa */
+.letter {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  line-height: 1;
+  white-space: nowrap;
+  color: #fff;
+  font-family: "Unica Var", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-variation-settings: "wght" 400, "wdth" 100, "ital" 0;
+}
+
+/* la lettera che stai modificando è rossa, finché non apri il cerchio */
+.letter.editing {
+  color: #f00;
+}
+
+/* cursore: dove nascerebbe la lettera con la mano destra.
+   stesso linguaggio del foglio: linee sottili grigie come i segni di taglio */
+#aim {
+  --ring: 44px; /* diametro del cerchio: lo cambia lo script */
+  --label: 0; /* visibilità della lettera fantasma, da 0 a 1: la cambia lo script */
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+#aim[hidden] {
+  display: none;
+}
+
+/* il cerchio si stringe mentre avvicini pollice e dito */
+.aim-ring {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--ring);
+  height: var(--ring);
+  transform: translate(-50%, -50%);
+  border: 1px solid #8a8a8a;
+  border-radius: 50%;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+/* cerchio quasi chiuso: diventa pieno */
+#aim.closing .aim-ring {
+  border-color: #fff;
+  background: #fff;
+}
+
+/* mirino: una croce sottile al centro */
+.aim-cross::before,
+.aim-cross::after {
+  content: "";
+  position: absolute;
+  background: #8a8a8a;
+}
+
+.aim-cross::before {
+  left: -7px;
+  top: 0;
+  width: 14px;
+  height: 1px;
+}
+
+.aim-cross::after {
+  left: 0;
+  top: -7px;
+  width: 1px;
+  height: 14px;
+}
+
+#aim.closing .aim-cross {
+  display: none;
+}
+
+/* lettera fantasma: anteprima della lettera che nascerà, alla sua grandezza di partenza */
+.aim-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%);
+  line-height: 1;
+  white-space: nowrap;
+  color: #fff;
+  opacity: calc(var(--label) * 0.18);
+  font-size: 20cqw;
+  font-family: "Unica Var", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-variation-settings: "wght" 400, "wdth" 100, "ital" 0;
+}
+
+/* pannello delle variabili, in basso nel foglio:
+   stesso stile dell'intestazione (11px, grigio), con barre sottili */
+#panel {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 12px;
+  display: grid;
+  gap: 5px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+#panel[hidden] {
+  display: none;
+}
+
+#panel .var {
+  display: grid;
+  grid-template-columns: 62px 1fr 92px;
+  align-items: center;
+  gap: 8px;
+  color: #8a8a8a;
+  line-height: 14px;
+}
+
+#panel .name,
+#panel .state {
+  font-family: "Unica Var", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-variation-settings: "wght" 400, "wdth" 100, "ital" 0;
+}
+
+#panel .state {
+  text-align: right;
+}
+
+/* barra: linea sottile grigia, riempimento bianco */
+#panel .bar {
+  position: relative;
+  height: 1px;
+  background: #333;
+}
+
+#panel .fill {
+  position: absolute;
+  left: 0;
+  top: -1px;
+  height: 3px;
+  background: #8a8a8a;
+}
+
+/* variabile che stai cambiando: bianca */
+#panel .var.selected {
+  color: #fff;
+}
+
+#panel .var.selected .name,
+#panel .var.selected .state {
+  font-variation-settings: "wght" 700, "wdth" 100, "ital" 0;
+}
+
+#panel .var.selected .fill {
+  background: #fff;
+}
+
+/* variabile già fissata */
+#panel .var.locked .fill {
+  background: #fff;
+}
+
+/* scritta "Salvato" al centro del foglio */
+#flash {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  margin: 0;
+  transform: translateY(-50%);
+  text-align: center;
+  color: #fff;
+  font-size: 18cqw;
+  font-family: "Unica Var", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-variation-settings: "wght" 1000, "wdth" 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+#flash.show {
+  opacity: 1;
+}
+
+/* anteprima della webcam con overlay, specchiata */
+#cam {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  width: 240px;
+  transform: scaleX(-1);
+}
+
+#cam video,
+#cam canvas {
+  display: block;
+  width: 100%;
+}
+
+#cam canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+}
+
+.crop {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+
+.tl {
+  left: 0;
+  top: -18px;
+  border-right: 1px solid #8a8a8a;
+  border-bottom: 1px solid #8a8a8a;
+  transform: translateX(-100%);
+}
+
+.tr {
+  right: 0;
+  top: -18px;
+  border-left: 1px solid #8a8a8a;
+  border-bottom: 1px solid #8a8a8a;
+  transform: translateX(100%);
+}
+
+.bl {
+  left: 0;
+  bottom: -18px;
+  border-right: 1px solid #8a8a8a;
+  border-top: 1px solid #8a8a8a;
+  transform: translateX(-100%);
+}
+
+.br {
+  right: 0;
+  bottom: -18px;
+  border-left: 1px solid #8a8a8a;
+  border-top: 1px solid #8a8a8a;
+  transform: translateX(100%);
+}

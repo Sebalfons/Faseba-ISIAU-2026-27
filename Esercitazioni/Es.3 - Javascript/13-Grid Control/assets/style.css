@@ -1,0 +1,155 @@
+/* font variabile */
+@font-face {
+  font-family: "Unica Var";
+  src: url("../assets/unica.woff2") format("woff2");
+  font-weight: 1 1000;
+  font-style: normal;
+}
+
+* {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 11px;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #dddddd;
+  color: #6d6d6d;
+  touch-action: none;
+}
+
+.title {
+  font-weight: bold;
+}
+
+#info {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  margin: 0;
+  line-height: 14px;
+  z-index: 20;
+}
+
+#info p {
+  margin: 0;
+}
+
+.stage {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.frame {
+  position: relative;
+  height: min(60vh, calc((100vw - 80px) * 10 / 7));
+  max-height: 60vh;
+  aspect-ratio: 7 / 10;
+}
+
+@media (max-width: 768px) {
+  .frame {
+    width: min(70vw, calc(60vh * 7 / 10));
+    max-width: 70vw;
+    height: auto;
+  }
+}
+
+/* foglio bianco */
+#sheet {
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  position: relative;
+  overflow: hidden;
+}
+
+/* griglia 3x3 */
+.grid {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 33.33% 33.34% 33.33%;
+  grid-template-rows: 33.33% 33.34% 33.33%;
+}
+
+/* celle bianche */
+.box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  min-width: 0;
+  min-height: 0;
+  border-right: 1px solid #000000;
+  border-bottom: 1px solid #000000;
+  background: #ffffff;
+  color: #000000;
+}
+
+.box:nth-child(3n) {
+  border-right: none;
+}
+
+.box:nth-child(n + 7) {
+  border-bottom: none;
+}
+
+/* cella centrale */
+.center-box {
+  background: #000000;
+  color: #ffffff;
+  container-type: size;
+}
+
+/* lettera X scalata sulla cella */
+.glyph {
+  font-family: "Unica Var", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 85cqmin;
+  line-height: 0.85;
+  color: inherit;
+  font-variation-settings: "wght" 500, "wdth" 80;
+  pointer-events: none;
+}
+
+/* anteprima webcam */
+#cam {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  width: 240px;
+  background: #000000;
+  transform: scaleX(-1);
+  z-index: 20;
+}
+
+#cam video,
+#cam canvas {
+  display: block;
+  width: 100%;
+}
+
+#cam canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+}
+
+/* segni taglio */
+.crop {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+
+.tl { left: 0; top: -18px; border-right: 1px solid #8a8a8a; border-bottom: 1px solid #8a8a8a; transform: translateX(-100%); }
+.tr { right: 0; top: -18px; border-left: 1px solid #8a8a8a; border-bottom: 1px solid #8a8a8a; transform: translateX(100%); }
+.bl { left: 0; bottom: -18px; border-right: 1px solid #8a8a8a; border-top: 1px solid #8a8a8a; transform: translateX(-100%); }
+.br { right: 0; bottom: -18px; border-left: 1px solid #8a8a8a; border-top: 1px solid #8a8a8a; transform: translateX(100%); }

@@ -1,0 +1,142 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+		<title>Un uomo entra in un caffè. Splash!</title>
+		<meta name="claude:search" content="Animated typographic poster: a 10 by 10 grid of the letters H and A, like written laughter, on a black sheet. Pairs of letters swing between thin and bold at random times, growing as they get bolder, using a variable font. Also known as a kinetic type or variable font animation." />
+		<link rel="stylesheet" href="assets/style.css" />
+	</head>
+	<body>
+		<header id="info">
+			<p class="title">Un uomo entra in un caffè. Splash!</p>
+			<p>Sebastiano Alfonsi, Daniel Fasulo</p>
+			<p>Dec 10, 2026</p>
+		</header>
+		<div class="stage">
+			<div class="frame">
+				<span class="crop tl"></span>
+				<span class="crop tr"></span>
+				<span class="crop bl"></span>
+				<span class="crop br"></span>
+				<div id="sheet">
+					<!-- 10 righe x 10 colonne. Le lettere si alternano H A H A... e si scambiano a ogni riga (scacchiera).
+					     Le due lettere di ogni coppia condividono --d (sfasamento) e --t (durata), generati a caso:
+					     così le coppie diventano bold e grandi in momenti diversi, senza un andamento a onda. -->
+					<div class="grid">
+						<!-- riga 0 -->
+						<div class="cell"><div class="glyph" style="--d:0.78;--t:0.47s">H</div></div>
+						<div class="cell"><div class="glyph" style="--d:0.78;--t:0.47s">A</div></div>
+						<div class="cell"><div class="glyph" style="--d:1.56;--t:0.52s">H</div></div>
+						<div class="cell"><div class="glyph" style="--d:1.56;--t:0.52s">A</div></div>
+						<div class="cell"><div class="glyph" style="--d:1.29;--t:0.67s">H</div></div>
+						<div class="cell"><div class="glyph" style="--d:1.29;--t:0.67s">A</div></div>
+						<div class="cell"><div class="glyph" style="--d:0.14;--t:0.48s">H</div></div>
+						<div class="cell"><div class="glyph" style="--d:0.14;--t:0.48s">A</div></div>
+						<div class="cell"><div class="glyph" style="--d:0.09;--t:0.49s">H</div></div>
+						<div class="cell"><div class="glyph" style="--d:0.09;--t:0.49s">A</div></div>
+						<!-- riga 1 -->
+						<div class="cell"><div class="glyph" style="--d:0.17;--t:0.53s">A</div></div>
+						<div class="cell"><div class="glyph" style="--d:0.17;--t:0.53s">H</div></div>
+						<div class="cell"><div class="glyph" style="--d:1.02;--t:0.36s">A</div></div>
+						<div class="cell"><div class="glyph" style="--d:1.02;--t:0.36s">H</div></div>
+						<div class="cell"><div class="glyph" style="--d:0.3;--t:0.5s">A</div></div>
+						<div class="cell"><div class="glyph" style="--d:0.3;--t:0.5s">H</div></div>
+						<div class="cell"><div class="glyph" style="--d:1.51;--t:0.54s">A</div></div>
+						<div class="cell"><div class="glyph" style="--d:1.51;--t:0.54s">H</div></div>
+						<div class="cell"><div class="glyph" style="--d:1.39;--t:0.61s">A</div></div>
+						<div class="cell"><div class="glyph" style="--d:1.39;--t:0.61s">H</div></div>
+						<!-- riga 2 -->
+						<div class="cell"><div class="glyph" style="--d:2.34;--t:0.32s">H</div></div>
+						<div class="cell"><div class="glyph" style="--d:2.34;--t:0.32s">A</div></div>
+						<div class="cell"><div class="glyph" style="--d:2.06;--t:0.41s">H</div></div>
+						<div class="cell"><div class="glyph" style="--d:2.06;--t:0.41s">A</div></div>
+						<div class="cell"><div class="glyph" style="--d:0.35;--t:0.32s">H</div></div>
+						<div class="cell"><div class="glyph" style="--d:0.35;--t:0.32s">A</div></div>
+						<div class="cell"><div class="glyph" style="--d:0.74;--t:0.62s">H</div></div>
+						<div class="cell"><div class="glyph" style="--d:0.74;--t:0.62s">A</div></div>
+						<div class="cell"><div class="glyph" style="--d:0.43;--t:0.57s">H</div></div>
+						<div class="cell"><div class="glyph" style="--d:0.43;--t:0.57s">A</div></div>
+						<!-- riga 3 -->
+						<div class="cell"><div class="glyph" style="--d:1.53;--t:0.3s">A</div></div>
+						<div class="cell"><div class="glyph" style="--d:1.53;--t:0.3s">H</div></div>
+						<div class="cell"><div class="glyph" style="--d:1.31;--t:0.69s">A</div></div>
+						<div class="cell"><div class="glyph" style="--d:1.31;--t:0.69s">H</div></div>
+						<div class="cell"><div class="glyph" style="--d:0.14;--t:0.69s">A</div></div>
+						<div class="cell"><div class="glyph" style="--d:0.14;--t:0.69s">H</div></div>
+						<div class="cell"><div class="glyph" style="--d:1.63;--t:0.55s">A</div></div>
+						<div class="cell"><div class="glyph" style="--d:1.63;--t:0.55s">H</div></div>
+						<div class="cell"><div class="glyph" style="--d:0.75;--t:0.54s">A</div></div>
+						<div class="cell"><div class="glyph" style="--d:0.75;--t:0.54s">H</div></div>
+						<!-- riga 4 -->
+						<div class="cell"><div class="glyph" style="--d:1.09;--t:0.35s">H</div></div>
+						<div class="cell"><div class="glyph" style="--d:1.09;--t:0.35s">A</div></div>
+						<div class="cell"><div class="glyph" style="--d:1.91;--t:0.29s">H</div></div>
+						<div class="cell"><div class="glyph" style="--d:1.91;--t:0.29s">A</div></div>
+						<div class="cell"><div class="glyph" style="--d:0.59;--t:0.5s">H</div></div>
+						<div class="cell"><div class="glyph" style="--d:0.59;--t:0.5s">A</div></div>
+						<div class="cell"><div class="glyph" style="--d:1.26;--t:0.31s">H</div></div>
+						<div class="cell"><div class="glyph" style="--d:1.26;--t:0.31s">A</div></div>
+						<div class="cell"><div class="glyph" style="--d:1.75;--t:0.36s">H</div></div>
+						<div class="cell"><div class="glyph" style="--d:1.75;--t:0.36s">A</div></div>
+						<!-- riga 5 -->
+						<div class="cell"><div class="glyph" style="--d:2.35;--t:0.38s">A</div></div>
+						<div class="cell"><div class="glyph" style="--d:2.35;--t:0.38s">H</div></div>
+						<div class="cell"><div class="glyph" style="--d:1.0;--t:0.29s">A</div></div>
+						<div class="cell"><div class="glyph" style="--d:1.0;--t:0.29s">H</div></div>
+						<div class="cell"><div class="glyph" style="--d:0.36;--t:0.47s">A</div></div>
+						<div class="cell"><div class="glyph" style="--d:0.36;--t:0.47s">H</div></div>
+						<div class="cell"><div class="glyph" style="--d:0.09;--t:0.47s">A</div></div>
+						<div class="cell"><div class="glyph" style="--d:0.09;--t:0.47s">H</div></div>
+						<div class="cell"><div class="glyph" style="--d:1.83;--t:0.63s">A</div></div>
+						<div class="cell"><div class="glyph" style="--d:1.83;--t:0.63s">H</div></div>
+						<!-- riga 6 -->
+						<div class="cell"><div class="glyph" style="--d:2.1;--t:0.5s">H</div></div>
+						<div class="cell"><div class="glyph" style="--d:2.1;--t:0.5s">A</div></div>
+						<div class="cell"><div class="glyph" style="--d:1.67;--t:0.55s">H</div></div>
+						<div class="cell"><div class="glyph" style="--d:1.67;--t:0.55s">A</div></div>
+						<div class="cell"><div class="glyph" style="--d:1.39;--t:0.49s">H</div></div>
+						<div class="cell"><div class="glyph" style="--d:1.39;--t:0.49s">A</div></div>
+						<div class="cell"><div class="glyph" style="--d:2.02;--t:0.56s">H</div></div>
+						<div class="cell"><div class="glyph" style="--d:2.02;--t:0.56s">A</div></div>
+						<div class="cell"><div class="glyph" style="--d:1.14;--t:0.47s">H</div></div>
+						<div class="cell"><div class="glyph" style="--d:1.14;--t:0.47s">A</div></div>
+						<!-- riga 7 -->
+						<div class="cell"><div class="glyph" style="--d:0.15;--t:0.4s">A</div></div>
+						<div class="cell"><div class="glyph" style="--d:0.15;--t:0.4s">H</div></div>
+						<div class="cell"><div class="glyph" style="--d:1.55;--t:0.7s">A</div></div>
+						<div class="cell"><div class="glyph" style="--d:1.55;--t:0.7s">H</div></div>
+						<div class="cell"><div class="glyph" style="--d:1.97;--t:0.7s">A</div></div>
+						<div class="cell"><div class="glyph" style="--d:1.97;--t:0.7s">H</div></div>
+						<div class="cell"><div class="glyph" style="--d:0.93;--t:0.63s">A</div></div>
+						<div class="cell"><div class="glyph" style="--d:0.93;--t:0.63s">H</div></div>
+						<div class="cell"><div class="glyph" style="--d:0.05;--t:0.58s">A</div></div>
+						<div class="cell"><div class="glyph" style="--d:0.05;--t:0.58s">H</div></div>
+						<!-- riga 8 -->
+						<div class="cell"><div class="glyph" style="--d:0.4;--t:0.41s">H</div></div>
+						<div class="cell"><div class="glyph" style="--d:0.4;--t:0.41s">A</div></div>
+						<div class="cell"><div class="glyph" style="--d:0.14;--t:0.38s">H</div></div>
+						<div class="cell"><div class="glyph" style="--d:0.14;--t:0.38s">A</div></div>
+						<div class="cell"><div class="glyph" style="--d:0.31;--t:0.4s">H</div></div>
+						<div class="cell"><div class="glyph" style="--d:0.31;--t:0.4s">A</div></div>
+						<div class="cell"><div class="glyph" style="--d:0.94;--t:0.31s">H</div></div>
+						<div class="cell"><div class="glyph" style="--d:0.94;--t:0.31s">A</div></div>
+						<div class="cell"><div class="glyph" style="--d:0.19;--t:0.6s">H</div></div>
+						<div class="cell"><div class="glyph" style="--d:0.19;--t:0.6s">A</div></div>
+						<!-- riga 9 -->
+						<div class="cell"><div class="glyph" style="--d:1.32;--t:0.45s">A</div></div>
+						<div class="cell"><div class="glyph" style="--d:1.32;--t:0.45s">H</div></div>
+						<div class="cell"><div class="glyph" style="--d:1.97;--t:0.64s">A</div></div>
+						<div class="cell"><div class="glyph" style="--d:1.97;--t:0.64s">H</div></div>
+						<div class="cell"><div class="glyph" style="--d:0.67;--t:0.44s">A</div></div>
+						<div class="cell"><div class="glyph" style="--d:0.67;--t:0.44s">H</div></div>
+						<div class="cell"><div class="glyph" style="--d:0.86;--t:0.68s">A</div></div>
+						<div class="cell"><div class="glyph" style="--d:0.86;--t:0.68s">H</div></div>
+						<div class="cell"><div class="glyph" style="--d:2.3;--t:0.64s">A</div></div>
+						<div class="cell"><div class="glyph" style="--d:2.3;--t:0.64s">H</div></div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</body>
+</html>

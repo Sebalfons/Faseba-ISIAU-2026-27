@@ -1,0 +1,56 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+		<title>Bang!</title>
+		<link rel="stylesheet" href="assets/style.css" />
+	</head>
+	<body>
+		<header id="info">
+			<p class="title">Bang!</p>
+			<p>Sebastiano Alfonsi, Daniel Fasulo</p>
+			<p>Dec 16, 2026</p>
+			<p id="value" hidden></p>
+		</header>
+
+		<div class="stage">
+			<div class="frame">
+				<span class="crop tl"></span>
+				<span class="crop tr"></span>
+				<span class="crop bl"></span>
+				<span class="crop br"></span>
+
+				<div id="sheet">
+					<div class="aim"></div>
+
+					<div class="grid">
+						<div class="cell"><span class="glyph">A</span></div>
+						<div class="cell"><span class="glyph">E</span></div>
+						<div class="cell"><span class="glyph">I</span></div>
+
+						<div class="cell"><span class="glyph">O</span></div>
+						<div class="cell"><span class="glyph">U</span></div>
+						<div class="cell"><span class="glyph">R</span></div>
+
+						<div class="cell"><span class="glyph">S</span></div>
+						<div class="cell"><span class="glyph">T</span></div>
+						<div class="cell"><span class="glyph">X</span></div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div id="cam">
+			<video id="webcam" autoplay muted playsinline></video>
+			<canvas id="overlay"></canvas>
+		</div>
+
+		<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-core@4.11.0"></script>
+		<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-converter@4.11.0"></script>
+		<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-webgl@4.11.0"></script>
+		<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1646424915"></script>
+		<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/hand-pose-detection@2.0.0"></script>
+		<script src="script.js"></script>
+	</body>
+</html>

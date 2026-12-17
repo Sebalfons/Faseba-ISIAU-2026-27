@@ -1,0 +1,178 @@
+@font-face {
+  font-family: "Unica Var";
+  src: url("unica.woff2") format("woff2");
+  font-weight: 1 1000;
+  font-style: normal;
+}
+
+* {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 11px;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #dddddd;
+  color: #6d6d6d;
+  touch-action: none;
+}
+
+.title {
+  font-weight: bold;
+}
+
+#info {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  margin: 0;
+  line-height: 14px;
+}
+
+#info p {
+  margin: 0;
+}
+
+.stage {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.frame {
+  position: relative;
+  height: min(60vh, calc((100vw - 80px) * 10 / 7));
+  max-height: 60vh;
+  aspect-ratio: 7 / 10;
+}
+
+@media (max-width: 768px) {
+  .frame {
+    width: min(70vw, calc(60vh * 7 / 10));
+    max-width: 70vw;
+    height: auto;
+  }
+}
+
+#sheet {
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  position: relative;
+  overflow: hidden;
+}
+
+/* animazione */
+
+/* griglia a 6 colonne */
+.lama-typo {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  
+  grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
+  grid-template-rows: 1fr;
+  background-color: #ffffff;
+ 
+  animation: ondaSeiColonne 9s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+/* glifi nelle colonne */
+.colonna {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  min-width: 0;
+  border-right: 1px solid #000000;
+}
+
+.colonna:last-child {
+  border-right: none;
+}
+
+/* font */
+.glifo {
+  font-family: "Unica Var", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 200px;
+  line-height: 1;
+  color: #000000;
+  /* Stato iniziale: sottile e condensato */
+  font-variation-settings: "wght" 100, "wdth" 62;
+}
+
+/*animazione colonne */
+.col-1 .glifo { animation: ondaGlifoC1 9s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+.col-2 .glifo { animation: ondaGlifoC2 9s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+.col-3 .glifo { animation: ondaGlifoC3 9s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+.col-4 .glifo { animation: ondaGlifoC4 9s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+.col-5 .glifo { animation: ondaGlifoC5 9s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+.col-6 .glifo { animation: ondaGlifoC6 9s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+
+/* griglia */
+@keyframes ondaSeiColonne {
+  0% {
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
+  }
+  16.66% {
+    grid-template-columns: 4fr 0.6fr 0.6fr 0.6fr 0.6fr 0.6fr;
+  }
+  33.33% {
+    grid-template-columns: 0.6fr 4fr 0.6fr 0.6fr 0.6fr 0.6fr;
+  }
+  50% {
+    grid-template-columns: 0.6fr 0.6fr 4fr 0.6fr 0.6fr 0.6fr;
+  }
+  66.66% {
+    grid-template-columns: 0.6fr 0.6fr 0.6fr 4fr 0.6fr 0.6fr;
+  }
+  83.33% {
+    grid-template-columns: 0.6fr 0.6fr 0.6fr 0.6fr 4fr 0.6fr;
+  }
+  95% {
+    grid-template-columns: 0.6fr 0.6fr 0.6fr 0.6fr 0.6fr 4fr;
+  }
+  100% {
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
+  }
+}
+
+@keyframes ondaGlifoC1 {
+  0%, 100% { font-variation-settings: "wght" 100, "wdth" 62; }
+  16.66%   { font-variation-settings: "wght" 900, "wdth" 100; }
+  33.33%   { font-variation-settings: "wght" 100, "wdth" 62; }
+}
+
+@keyframes ondaGlifoC2 {
+  0%, 16.66%, 100% { font-variation-settings: "wght" 100, "wdth" 62; }
+  33.33%           { font-variation-settings: "wght" 900, "wdth" 100; }
+  50%              { font-variation-settings: "wght" 100, "wdth" 62; }
+}
+
+@keyframes ondaGlifoC3 {
+  0%, 33.33%, 100% { font-variation-settings: "wght" 100, "wdth" 62; }
+  50%              { font-variation-settings: "wght" 900, "wdth" 100; }
+  66.66%           { font-variation-settings: "wght" 100, "wdth" 62; }
+}
+
+@keyframes ondaGlifoC4 {
+  0%, 50%, 100% { font-variation-settings: "wght" 100, "wdth" 62; }
+  66.66%        { font-variation-settings: "wght" 900, "wdth" 100; }
+  83.33%        { font-variation-settings: "wght" 100, "wdth" 62; }
+}
+
+@keyframes ondaGlifoC5 {
+  0%, 66.66%, 100% { font-variation-settings: "wght" 100, "wdth" 62; }
+  83.33%           { font-variation-settings: "wght" 900, "wdth" 100; }
+  95%              { font-variation-settings: "wght" 100, "wdth" 62; }
+}
+
+@keyframes ondaGlifoC6 {
+  0%, 83.33% { font-variation-settings: "wght" 100, "wdth" 62; }
+  95%        { font-variation-settings: "wght" 900, "wdth" 100; }
+  100%       { font-variation-settings: "wght" 100, "wdth" 62; }
+}
